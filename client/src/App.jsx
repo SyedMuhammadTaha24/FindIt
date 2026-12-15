@@ -7,7 +7,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+function resolveApiUrl() {
+  const raw = (import.meta.env.VITE_API_URL || 'http://localhost:5000').trim()
+  const match = raw.match(/https?:\/\/[^\s)\]]+/)
+  const base = match ? match[0] : raw
+  return base.replace(/\/+$/, '')
+}
+
+const API_URL = resolveApiUrl()
 
 function App() {
   const [search, setSearch] = useState('')
